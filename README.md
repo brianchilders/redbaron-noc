@@ -44,6 +44,46 @@ Remove the "This page is being completed" banner once they're all gone.
 - [ ] **Geofeed:** uncomment the lines in `geofeed.csv` with the real prefixes, then add
       `Geofeed https://www.redbaron.net/geofeed.csv` to the ARIN NetRange comment.
 
+## Best-in-class to-do (agreed 2026-12-01)
+
+Beyond the placeholders. Roughly in order: the routing items need the ASN and a live BGP session.
+
+**Routing views and looking glass**
+- [ ] **Routing views first (free):** once the ASN is known, link bgp.tools, bgp.he.net and RIPEstat
+      from the Network section. This is the stopgap until we run our own looking glass.
+- [ ] **Looking glass:** once the BGP session is up, run a looking glass. Use bird-lg-go if the router
+      runs BIRD; otherwise use hyperglass.
+      - The front end runs on the Vultr VPS, never at home (D1).
+      - The proxy on the router only accepts the front end.
+      - It allows only `show route <prefix>`, ping and traceroute, with rate limiting.
+      - It shows only the public table.
+
+**Routing and registry**
+- [ ] **MANRS:** join the Network Operators programme once filtering, anti-spoofing, RPKI/IRR and
+      contacts are all in place.
+- [ ] **Reverse DNS:** delegate in-addr.arpa for the /24 and ip6.arpa for the /40 through ARIN.
+      Use forward-confirmed names.
+- [ ] **Routing policy details:** document max-prefix and bogon filtering, and any BGP communities
+      we honour (for example, blackholing).
+- [ ] **ASPA:** publish an ASPA record once ARIN Hosted RPKI supports it.
+- [ ] **Hurricane Electric (IPv6 second upstream, free):** request a BGP tunnel at tunnelbroker.net
+      and announce the /40 to HE (AS6939) as well as Vultr. HE only offers this for IPv6;
+      IPv4 transit stays with Vultr. Check HE's current terms first. If we do it, list HE on the
+      page and revisit Peering and BCP 84.
+
+**Domain and mail** (never touch MX or the Google Workspace records)
+- [ ] **DNSSEC:** sign redbaron.net in Google Cloud DNS, then add the DS record at the registrar.
+- [ ] **CAA:** add records allowing only Let's Encrypt (GitHub Pages) and anything Google
+      Workspace needs.
+- [ ] **DMARC:** move to `p=quarantine` after a few weeks of clean reports.
+- [ ] **Mail transport:** add MTA-STS and TLS-RPT.
+
+**Community**
+- [ ] **RIPE Atlas probe:** host one at home (hardware from RIPE, or a software probe). It runs
+      measurements, not scanning.
+- [ ] **NLNOG RING:** contribute a small VM once we have an ASN.
+- [ ] **Change log:** add a change log or maintenance-notices section to the page.
+
 ## Maintenance checklist
 
 - **Every year:** update the `Expires:` date in `.well-known/security.txt`.
