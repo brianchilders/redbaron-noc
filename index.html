@@ -79,10 +79,11 @@
 
     /* Key/value lists (term on the left, value on the right; stacks on phones) */
     dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; }
-    dt { font-weight: 600; }
-    dd { margin: 0; overflow-wrap: anywhere; }
+    dt { font-weight: 600; grid-column: 1; }
+    dd { margin: 0; overflow-wrap: anywhere; grid-column: 2; }  /* a dt may have several dd */
     @media (max-width: 30rem) {
       dl { grid-template-columns: 1fr; gap: 0; }
+      dt, dd { grid-column: 1; }
       dd { margin-bottom: .6rem; }
     }
 
