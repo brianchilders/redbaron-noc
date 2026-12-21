@@ -198,25 +198,25 @@
          NETWORK
          Number resources we hold, with links to their registry
          records (ARIN RDAP) and public routing views.
-         When the ASN is known, replace ASxxxxx everywhere in this file
-         (including the bgp.tools / bgp.he.net links).
+         Our ASN is AS403358 (assigned 2026-12-21). Remove the NOT IN USE /
+         NOT ANNOUNCED tags only once BGP sessions are actually up.
          ============================================================ -->
     <section id="network">
       <h2>Network</h2>
       <dl>
         <dt>ASN</dt>
-        <dd><span class="ph">PLACEHOLDER</span><code>ASxxxxx</code></dd>
+        <dd><a href="https://whois.arin.net/rest/asn/AS403358.html"><code>AS403358</code></a> <span class="ph">NOT IN USE YET</span><span class="note">Assigned to BCSP-6 on 2026-12-21. No BGP sessions yet.</span></dd>
         <dt>IPv4</dt>
         <dd><a href="https://whois.arin.net/rest/net/NET-204-87-217-0-1.html"><code>204.87.217.0/24</code></a> <span class="ph">NOT ANNOUNCED YET</span><span class="note">Registered to BCSP-6. We do not announce this prefix yet, so any BGP announcement of it today is unauthorised: please report it to <a href="mailto:abuse@redbaron.net">abuse@redbaron.net</a>.</span></dd>
         <dt>IPv6</dt>
-        <dd><span class="ph">PLACEHOLDER</span><code>xxxx:xxxx:xxxx::/48</code></dd>
+        <dd><span class="ph">PLACEHOLDER</span><code>xxxx:xxxx:xx00::/40</code> <span class="note">(to be requested from ARIN)</span></dd>
         <dt>Upstream transit</dt>
         <dd><span class="ph">PLANNED</span>Vultr (<a href="https://bgp.tools/as/20473">AS20473</a>), Chicago: IPv4 and IPv6</dd>
         <dd><span class="ph">PLANNED</span>Route64 (<a href="https://bgp.tools/as/212895">AS212895</a>), Kansas City: IPv4 and IPv6, BGP over a tunnel</dd>
         <dt>PeeringDB</dt>
         <dd><span class="ph">PLACEHOLDER</span>Entry not created yet</dd>
         <dt>Routing views</dt>
-        <dd><span class="ph">PLACEHOLDER</span>bgp.tools and bgp.he.net links, once the ASN is known</dd>
+        <dd><a href="https://bgp.tools/as/403358">bgp.tools</a> &middot; <a href="https://bgp.he.net/AS403358">bgp.he.net</a> &middot; <a href="https://stat.ripe.net/AS403358">RIPEstat</a></dd>
         <dt>Geolocation</dt>
         <dd><a href="/geofeed.csv">geofeed.csv</a> (<a href="https://www.rfc-editor.org/rfc/rfc8805">RFC 8805</a>) <span class="ph">PLACEHOLDER</span>prefix not filled in yet</dd>
       </dl>
@@ -242,7 +242,7 @@
       <h3>Route origin validation</h3>
       <dl>
         <dt>RPKI ROAs</dt>
-        <dd>204.87.217.0/24 has an AS0 ROA (no network may originate it) until our ASN is assigned.<br><span class="ph">PLANNED</span>ROAs for our own ASN, published through ARIN Hosted RPKI, for all our prefixes</dd>
+        <dd>204.87.217.0/24 has an AS0 ROA (no network may originate it) until our ROA for AS403358 is published.<br><span class="ph">PLANNED</span>ROAs for AS403358, published through ARIN Hosted RPKI, for all our prefixes</dd>
         <dt>IRR</dt>
         <dd><span class="ph">PLACEHOLDER</span>Route objects for all our prefixes in the ARIN IRR</dd>
         <dt>Inbound filtering</dt>
@@ -317,7 +317,7 @@
 
   <!-- Update "Last reviewed" whenever you check the page against ARIN. -->
   <footer>
-    Last reviewed <time datetime="2026-12-01">2026-12-01</time> &middot; &copy; 2026 redbaron enterprises
+    Last reviewed <time datetime="2026-12-21">2026-12-21</time> &middot; &copy; 2026 redbaron enterprises
   </footer>
 
 </body>
