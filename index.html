@@ -124,8 +124,6 @@
       <a href="#operations">Operations</a>
       <a href="#policy">Abuse policy</a>
     </nav>
-    <!-- Remove this banner once every PLACEHOLDER below is filled in. -->
-    <p class="banner">This page is being completed. Items tagged <span class="ph">PLACEHOLDER</span> are not final yet. The contacts that are not tagged are current and monitored.</p>
   </header>
 
   <main>
@@ -198,21 +196,21 @@
          NETWORK
          Number resources we hold, with links to their registry
          records (ARIN RDAP) and public routing views.
-         Our ASN is AS403358 (assigned 2026-12-21). Remove the NOT IN USE /
-         NOT ANNOUNCED tags only once BGP sessions are actually up.
+         Our ASN is AS403358 (assigned 2026-12-21). If we ever stop announcing
+         the /24 for longer, say so here: then any announcement is unauthorised.
          ============================================================ -->
     <section id="network">
       <h2>Network</h2>
       <dl>
         <dt>ASN</dt>
-        <dd><a href="https://whois.arin.net/rest/asn/AS403358.html"><code>AS403358</code></a> <span class="ph">NOT IN USE YET</span><span class="note">Assigned to BCSP-6 on 2026-12-21. No BGP sessions yet.</span></dd>
+        <dd><a href="https://whois.arin.net/rest/asn/AS403358.html"><code>AS403358</code></a> <span class="note">Assigned to BCSP-6 on 2026-12-21. In use since 2026-12-25.</span></dd>
         <dt>IPv4</dt>
-        <dd><a href="https://whois.arin.net/rest/net/NET-204-87-217-0-1.html"><code>204.87.217.0/24</code></a> <span class="ph">NOT ANNOUNCED YET</span><span class="note">Registered to BCSP-6. We do not announce this prefix yet, so any BGP announcement of it today is unauthorised: please report it to <a href="mailto:abuse@redbaron.net">abuse@redbaron.net</a>.</span></dd>
+        <dd><a href="https://whois.arin.net/rest/net/NET-204-87-217-0-1.html"><code>204.87.217.0/24</code></a> <span class="note">Registered to BCSP-6. Announced by AS403358 since 2026-12-25, always as one /24. An announcement of it by any other network, or of a smaller part of it, is unauthorised: please report it to <a href="mailto:abuse@redbaron.net">abuse@redbaron.net</a>.</span></dd>
         <dt>IPv6</dt>
-        <dd><span class="ph">PLACEHOLDER</span><code>xxxx:xxxx:xx00::/40</code> <span class="note">(to be requested from ARIN)</span></dd>
+        <dd><span class="ph">PLANNED</span>A /40 from ARIN <span class="note">Not requested yet. We do not announce any IPv6 today.</span></dd>
         <dt>Upstream transit</dt>
+        <dd>Route64 (<a href="https://bgp.tools/as/212895">AS212895</a>), Kansas City: IPv4, BGP over a tunnel</dd>
         <dd><span class="ph">PLANNED</span>Vultr (<a href="https://bgp.tools/as/20473">AS20473</a>), Chicago: IPv4 and IPv6</dd>
-        <dd><span class="ph">PLANNED</span>Route64 (<a href="https://bgp.tools/as/212895">AS212895</a>), Kansas City: IPv4 and IPv6, BGP over a tunnel</dd>
         <dt>PeeringDB</dt>
         <dd><a href="https://www.peeringdb.com/net/44633">AS403358 on PeeringDB</a></dd>
         <dt>Routing views</dt>
@@ -246,14 +244,23 @@
         <dt>IRR</dt>
         <dd>AS-SET <a href="https://irrexplorer.nlnog.net/as-set/AS403358:AS-REDBARON"><code>AS403358:AS-REDBARON</code></a> in the ARIN IRR (members: AS403358 only)<br>Route object for 204.87.217.0/24, origin AS403358, in the ARIN IRR</dd>
         <dt>Inbound filtering</dt>
-        <dd><span class="ph">PLACEHOLDER</span>We drop RPKI-invalid routes from all neighbors</dd>
+        <dd>We accept no routes from our upstream and use a default route, so we do not validate routes ourselves.</dd>
       </dl>
 
       <h3>Anti-spoofing</h3>
-      <p><span class="ph">PLACEHOLDER</span>We drop outbound traffic whose source address is not one of our own prefixes (<a href="https://www.rfc-editor.org/info/bcp38">BCP 38</a> / <a href="https://www.rfc-editor.org/info/bcp84">BCP 84</a>).</p>
+      <p>We drop outbound traffic whose source address is not one of our own prefixes (<a href="https://www.rfc-editor.org/info/bcp38">BCP 38</a> / <a href="https://www.rfc-editor.org/info/bcp84">BCP 84</a>).</p>
 
       <h3>Peering</h3>
       <p>None. We do not peer; all traffic is carried by our upstream transit provider.</p>
+
+      <h3>Routing security (MANRS)</h3>
+      <p>We follow the <a href="https://manrs.org/netops/actions/">MANRS</a> actions for network operators. This is our own statement: we are not a MANRS participant yet, and plan to apply once our network has been visible for three months.</p>
+      <ul>
+        <li><strong>Filtering:</strong> we announce only our own prefixes, enforced by an export filter.</li>
+        <li><strong>Anti-spoofing:</strong> we drop outbound packets whose source address is not ours.</li>
+        <li><strong>Coordination:</strong> our contacts at ARIN and PeeringDB are kept current, and we read them every day.</li>
+        <li><strong>Global information:</strong> our prefix has a ROA and a route object, and our ASN has an ASPA record naming our only upstream.</li>
+      </ul>
     </section>
 
     <!-- ============================================================
@@ -317,7 +324,7 @@
 
   <!-- Update "Last reviewed" whenever you check the page against ARIN. -->
   <footer>
-    Last reviewed <time datetime="2026-12-23">2026-12-23</time> &middot; &copy; 2026 redbaron enterprises
+    Last reviewed <time datetime="2026-12-25">2026-12-25</time> &middot; &copy; 2026 redbaron enterprises
   </footer>
 
 </body>
